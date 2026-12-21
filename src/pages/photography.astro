@@ -6,29 +6,28 @@ import PageLayout from "@/layouts/Base.astro";
 import { collectionDateSort } from "@/utils/date";
 
 const allPosts = await getAllPosts();
-const researchPosts = (allPosts.sort(collectionDateSort) as CollectionEntry<"post">[]).filter((p) =>
-	p.data.tags?.includes("research")
+const photoPosts = (allPosts.sort(collectionDateSort) as CollectionEntry<"post">[]).filter((p) =>
+	p.data.tags?.includes("photography")
 );
 ---
 
-<PageLayout meta={{ title: "Research", description: "Academic research, working papers, and empirical projects." }}>
+<PageLayout meta={{ title: "Photography", description: "Selected everyday photography series and visual notes." }}>
 	<section>
-		<h1 class="title mb-8">Research</h1>
+		<h1 class="title mb-8">Photography</h1>
 		<p class="mb-4">
-			在这里写你的研究方向概述（和 About 页面一样，支持多段中英文介绍、加粗或插入简历链接）。
+			在这里写你的摄影风格介绍或拍摄随感（支持中英文混排）。
 		</p>
 		<p class="mb-4">
-			例如：My research interests include microeconomic theory, information economics, and applied empirical analysis.
-			View my <a class="cactus-link" href="/cv.pdf">full CV</a>.
+			Select a series below to view the full set of photographs.
 		</p>
 	</section>
 
 	{
-		researchPosts.length > 0 && (
+		photoPosts.length > 0 && (
 			<section class="mt-12">
-				<h2 class="title mb-6 text-xl">Working Papers & Projects</h2>
+				<h2 class="title mb-6 text-xl">Series</h2>
 				<ul class="space-y-4" role="list">
-					{researchPosts.map((p) => (
+					{photoPosts.map((p) => (
 						<li class="grid gap-1 sm:grid-cols-[auto_1fr]">
 							<PostPreview post={p} />
 						</li>
