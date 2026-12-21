@@ -35,12 +35,16 @@ export const menuLinks: { path: string; title: string }[] = [
 		title: "About",
 	},
 	{
-		path: "/posts/",
-		title: "Archive",
+		path: "/research/",
+		title: "Research",
 	},
 	{
-		path: "/notes/",
-		title: "Notes",
+		path: "/photography/",
+		title: "Photography",
+	},
+	{
+		path: "/cv.pdf",
+		title: "CV",
 	},
 ];
 
